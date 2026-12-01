@@ -22,10 +22,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host --open",
-    "build": "tsc6 --noEmit && vite build",
+    "build": "tsc --noEmit && vite build",
     "build:types": "dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
     "prepack": "pnpm run build && pnpm run build:types",
-    "typecheck": "tsc6 --noEmit",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "pack:smoke": "node scripts/package-smoke.mjs",
@@ -74,7 +74,7 @@
     "three": "^0.187.0",
     "three-stdlib": "^2.36.1",
     "prettier": "^3.9.9",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript": "7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.0.3"
   }
