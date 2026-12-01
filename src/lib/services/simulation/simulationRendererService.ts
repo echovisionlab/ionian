@@ -1,6 +1,6 @@
-import { DefaultEventEmitter } from '@/lib/events';
-import { ServiceState } from '@/lib/types';
 import * as THREE from 'three';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
+import { ServiceState } from '../../types/engine';
 import { PositionAtlasEntry, SimulationRenderer } from './simulationRenderer';
 
 export class SimulationRendererService {

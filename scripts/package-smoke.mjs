@@ -8,6 +8,8 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ionian-pack-smoke-'));
 const consumerDir = path.join(tmpDir, 'consumer');
 const sourcePackage = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+const exportedSubpaths = Object.keys(sourcePackage.exports);
+const specifiers = exportedSubpaths.map((subpath) => `${sourcePackage.name}/${subpath.slice('./'.length)}`);
 
 try {
   execFileSync('pnpm', ['pack', '--pack-destination', tmpDir], {
@@ -32,13 +34,22 @@ try {
     'package/README.md',
     'package/THIRD_PARTY_LICENSES/',
     'package/THIRD_PARTY_NOTICES.md',
-    'package/dist/',
-    'package/dist/index.d.ts',
   ];
   for (const requiredEntry of requiredEntries) {
     if (!archiveEntries.some((entry) => entry === requiredEntry || entry.startsWith(requiredEntry))) {
       throw new Error(`package tarball is missing ${requiredEntry}`);
     }
+  }
+  for (const subpath of exportedSubpaths) {
+    for (const target of Object.values(sourcePackage.exports[subpath])) {
+      if (!archiveEntries.includes(path.posix.join('package', target))) {
+        throw new Error(`package tarball is missing ${target}, the target of exports["${subpath}"]`);
+      }
+    }
+  }
+  const indexFile = archiveEntries.find((entry) => /(?:^|\/)index\.(?:d\.)?[cm]?[jt]s$/.test(entry));
+  if (indexFile) {
+    throw new Error(`package tarball contains an index file: ${indexFile}`);
   }
 
   const packedPackage = JSON.parse(
@@ -92,9 +103,21 @@ try {
   );
 
   fs.writeFileSync(
-    path.join(consumerDir, 'index.mjs'),
+    path.join(consumerDir, 'smoke.mjs'),
     `
-import { ParticlesEngine, resolveSequenceInterpolation } from '@echovisionlab/ionian';
+import { ParticlesEngine } from '@echovisionlab/ionian/particlesEngine';
+import { resolveSequenceInterpolation } from '@echovisionlab/ionian/textureSequence';
+
+for (const specifier of ${JSON.stringify(specifiers)}) {
+  await import(specifier);
+}
+const rootImport = await import('@echovisionlab/ionian').then(
+  () => 'resolved',
+  (error) => error.code,
+);
+if (rootImport !== 'ERR_PACKAGE_PATH_NOT_EXPORTED') {
+  throw new Error('The package root must not be an entry, but importing it gave: ' + rootImport);
+}
 
 if (typeof ParticlesEngine !== 'function') {
   throw new Error('ParticlesEngine export is not a constructor');
@@ -111,12 +134,16 @@ if (interpolation.indexA !== 1 || interpolation.indexB !== 2 || interpolation.lo
 }
 `,
   );
-  execFileSync('node', ['index.mjs'], { cwd: consumerDir, stdio: 'inherit' });
+  execFileSync('node', ['smoke.mjs'], { cwd: consumerDir, stdio: 'inherit' });
 
   fs.writeFileSync(
-    path.join(consumerDir, 'index.ts'),
+    path.join(consumerDir, 'smoke.ts'),
     `
-import { ParticlesEngine, resolveSequenceInterpolation, type ParticlesEngineParameters, type PointerFacingOptions, type PointerFacingPosition, type TextureSequence } from '@echovisionlab/ionian';
+import type { Events } from '@echovisionlab/ionian/events/events';
+import { ParticlesEngine, type ParticlesEngineParameters } from '@echovisionlab/ionian/particlesEngine';
+import type { PointerFacingOptions, PointerFacingPosition } from '@echovisionlab/ionian/pointerFacing';
+import { resolveSequenceInterpolation } from '@echovisionlab/ionian/textureSequence';
+import type { TextureSequence } from '@echovisionlab/ionian/types/engine';
 
 const facing = {
   enabled: true,
@@ -131,7 +158,9 @@ function configure(engine: ParticlesEngine) {
   engine.setPointerFacingPosition(pointer);
   engine.setPointerFacingPosition(null);
   engine.getPointerFacingOptions()?.enabled.valueOf();
+  engine.eventEmitter.on('invalidRequest', onInvalidRequest);
 }
+const onInvalidRequest = (payload: Events['invalidRequest']) => payload.message.length;
 
 const sequence: TextureSequence = [
   { type: 'color', value: '#ffffff' },
@@ -159,10 +188,10 @@ params.textureSize.toFixed();
           module: 'ESNext',
           moduleResolution: 'Bundler',
           strict: true,
-          skipLibCheck: true,
+          skipLibCheck: false,
           noEmit: true,
         },
-        include: ['index.ts'],
+        include: ['smoke.ts'],
       },
       null,
       2,

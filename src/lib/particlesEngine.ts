@@ -1,17 +1,17 @@
-import { linear } from '@/lib/easing';
-import { DefaultEventEmitter } from '@/lib/events/defaultEventEmitter';
-import { PointerFacing, PointerFacingOptions, PointerFacingPosition } from '@/lib/pointerFacing';
-import { AssetService, LoadMeshOptions } from '@/lib/services/assets/assetService';
-import { DataTextureService, SequenceAtlasCancelledError } from '@/lib/services/dataTexture/dataTextureService';
-import { InstancedMeshManager } from '@/lib/services/instancedmesh/instancedMeshManager';
-import { IntersectionService } from '@/lib/services/intersection/intersectionService';
-import { SimulationRendererService } from '@/lib/services/simulation/simulationRendererService';
-import { TransitionService } from '@/lib/services/transition/transitionService';
-import { resolveSequenceInterpolation } from '@/lib/textureSequence';
-import { EasingFunction, ServiceState, ServiceType, TextureSequence, TextureSequenceItem, TransitionDetail, TransitionOptions } from '@/lib/types';
-import { EngineState } from '@/lib/types/state';
-import { clamp } from '@/lib/utils';
 import * as THREE from 'three';
+import { linear } from './easing';
+import { DefaultEventEmitter } from './events/defaultEventEmitter';
+import { PointerFacing, PointerFacingOptions, PointerFacingPosition } from './pointerFacing';
+import { AssetService, LoadMeshOptions } from './services/assets/assetService';
+import { DataTextureService, SequenceAtlasCancelledError } from './services/dataTexture/dataTextureService';
+import { InstancedMeshManager } from './services/instancedmesh/instancedMeshManager';
+import { IntersectionService } from './services/intersection/intersectionService';
+import { SimulationRendererService } from './services/simulation/simulationRendererService';
+import { TransitionService } from './services/transition/transitionService';
+import { resolveSequenceInterpolation } from './textureSequence';
+import { EasingFunction, ServiceState, ServiceType, TextureSequence, TextureSequenceItem, TransitionDetail, TransitionOptions } from './types/engine';
+import { EngineState } from './types/state';
+import { clamp } from './utils';
 
 /**
  * Parameters for creating a ParticlesEngine instance.

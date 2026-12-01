@@ -1,7 +1,7 @@
-import { DefaultEventEmitter } from '@/lib/events';
 import * as THREE from 'three';
 import { DRACOLoader, GLTFLoader } from 'three-stdlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
 import { AssetService } from './assetService';
 
 describe('AssetService', () => {

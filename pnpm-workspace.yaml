@@ -1,6 +1,9 @@
+packages:
+  - '.'
+  - 'tooling/*'
+
 allowBuilds:
   esbuild: true
 
 overrides:
   fflate@0.6: 0.6.11
-  'dts-bundle-generator>typescript': 'npm:@typescript/typescript6@6.0.2'

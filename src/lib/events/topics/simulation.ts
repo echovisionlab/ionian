@@ -1,1 +1,1 @@
-export type SimulationEvents = {};
+export type SimulationEvents = Record<never, never>;

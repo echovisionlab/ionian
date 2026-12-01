@@ -1,5 +1,14 @@
 import path from 'path';
 import { defineConfig, loadEnv, type UserConfig } from 'vite';
+import packageJson from './package.json' with { type: 'json' };
+
+// One library entry per subpath in `exports`: './particlesEngine' is built from src/lib/particlesEngine.ts.
+const libraryEntries = Object.fromEntries(
+  Object.keys(packageJson.exports).map((subpath) => {
+    const module = subpath.slice('./'.length);
+    return [module, path.resolve(import.meta.dirname, 'src/lib', `${module}.ts`)];
+  }),
+);
 
 export default defineConfig(({ mode }): UserConfig => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -31,18 +40,11 @@ export default defineConfig(({ mode }): UserConfig => {
       outDir: 'dist',
       sourcemap: true,
       lib: {
-        entry: path.resolve(import.meta.dirname, 'src/index.ts'),
-        name: 'ionian',
-        formats: ['es', 'iife'],
+        entry: libraryEntries,
+        formats: ['es'],
       },
       rollupOptions: {
         external: ['three', 'three-stdlib'],
-        output: {
-          globals: {
-            three: 'THREE',
-            'three-stdlib': 'three-stdlib',
-          },
-        },
       },
     },
   };

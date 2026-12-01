@@ -1,7 +1,7 @@
-import { DefaultEventEmitter } from '@/lib/events';
-import { ParticlesEngine } from '@/lib/particlesEngine';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
+import { ParticlesEngine } from '../../particlesEngine';
 import { SimulationRendererService } from './simulationRendererService';
 
 const gpu = vi.hoisted(() => ({ initError: null as string | null }));

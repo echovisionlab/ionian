@@ -1,6 +1,6 @@
-import { DefaultEventEmitter } from '@/lib/events/defaultEventEmitter';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
 import { DataTextureService, SequenceAtlasCancelledError } from './dataTextureService';
 
 describe('DataTextureService', () => {

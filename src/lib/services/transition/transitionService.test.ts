@@ -1,5 +1,5 @@
-import { DefaultEventEmitter } from '@/lib/events';
 import { describe, expect, it, vi } from 'vitest';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
 import { TransitionService } from './transitionService';
 
 describe('TransitionService', () => {

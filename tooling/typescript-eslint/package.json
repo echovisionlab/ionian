@@ -1,0 +1,20 @@
+{
+  "name": "typescript-eslint",
+  "version": "8.74.0",
+  "private": true,
+  "description": "typescript-eslint with the TypeScript 6 compiler API it loads; the project type-checks with TypeScript 7. Dependabot skips npm: aliases, so bump typescript-eslint-upstream and version together by hand.",
+  "type": "module",
+  "main": "./index.cjs",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./index.cjs",
+      "default": "./index.cjs"
+    }
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint-upstream": "npm:typescript-eslint@8.74.0"
+  }
+}

@@ -1,8 +1,8 @@
 // --- START OF FILE simulationRenderer.ts ---
 
-import { clamp, createBlankDataTexture, createSpherePoints } from '@/lib/utils';
 import * as THREE from 'three';
 import { GPUComputationRenderer, Variable } from 'three/examples/jsm/misc/GPUComputationRenderer.js';
+import { clamp, createBlankDataTexture, createSpherePoints } from '../../utils';
 // import mixShader from './shaders/simulationMixShader'; // Assuming unused
 import positionShader from './shaders/simulationPositionShader';
 import velocityShader from './shaders/simulationVelocityShader';

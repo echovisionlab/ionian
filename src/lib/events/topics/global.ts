@@ -1,5 +1,5 @@
-import { ServiceState, ServiceType } from '@/lib/types';
 import * as THREE from 'three';
+import { ServiceState, ServiceType } from '../../types/engine';
 
 export type GlobalEvents = {
   serviceStateUpdated: { type: ServiceType; state: ServiceState };

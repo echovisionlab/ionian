@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TextureSequence } from './index';
+import { TextureSequence } from './engine';
 
 /**
  * Represents the current state of the system.

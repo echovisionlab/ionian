@@ -32,11 +32,11 @@ export function createSpherePoints(size: number) {
     for (let j = 0; j < size; j++) {
       const index = i * size + j;
 
-      let theta = Math.random() * Math.PI * 2;
-      let phi = Math.acos(Math.random() * 2 - 1);
-      let x = Math.sin(phi) * Math.cos(theta);
-      let y = Math.sin(phi) * Math.sin(theta);
-      let z = Math.cos(phi);
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(Math.random() * 2 - 1);
+      const x = Math.sin(phi) * Math.cos(theta);
+      const y = Math.sin(phi) * Math.sin(theta);
+      const z = Math.cos(phi);
 
       data[4 * index] = x;
       data[4 * index + 1] = y;

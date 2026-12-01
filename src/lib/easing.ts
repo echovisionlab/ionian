@@ -1,4 +1,4 @@
-import { EasingFunction } from '@/lib/types';
+import { EasingFunction } from './types/engine';
 
 /**
  * Linear easing function.
