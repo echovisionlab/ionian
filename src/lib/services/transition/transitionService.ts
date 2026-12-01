@@ -1,6 +1,6 @@
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { TransitionDetail, TransitionOptions, TransitionType } from '../../types/engine';
-import { clamp } from '../../utils';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { TransitionDetail, TransitionOptions, TransitionType } from '../../types/engine.js';
+import { clamp } from '../../utils.js';
 
 type TransitionQueueItem = { cancelled: boolean; startTime?: number } & TransitionDetail & TransitionOptions;
 type OngoingTransition = { startTime: number } & TransitionQueueItem;

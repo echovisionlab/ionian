@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { DRACOLoader, GLTFLoader } from 'three-stdlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { AssetService } from './assetService';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { AssetService } from './assetService.js';
 
 describe('AssetService', () => {
   afterEach(() => {

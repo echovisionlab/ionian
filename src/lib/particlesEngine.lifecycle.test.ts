@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DefaultEventEmitter } from './events/defaultEventEmitter';
-import { ParticlesEngine } from './particlesEngine';
-import { EngineState } from './types/state';
+import { DefaultEventEmitter } from './events/defaultEventEmitter.js';
+import { ParticlesEngine } from './particlesEngine.js';
+import { EngineState } from './types/state.js';
 
 describe('ParticlesEngine mesh sequence lifecycle', () => {
   afterEach(() => vi.restoreAllMocks());

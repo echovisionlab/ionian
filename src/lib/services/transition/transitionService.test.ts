@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { TransitionService } from './transitionService';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { TransitionService } from './transitionService.js';
 
 describe('TransitionService', () => {
   it('emits progress from start to finish', () => {

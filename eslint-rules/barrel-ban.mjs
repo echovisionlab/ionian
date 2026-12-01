@@ -25,6 +25,23 @@ const THIRD_PARTY_ROOTS = [
   ['react-stately', 'react-stately/<Module>', []],
 ];
 
+// The family directories of @echovisionlab/design-system, each of which was a barrel entry (core/<Family>).
+// They are listed by name, not matched by a pattern: a module entry sits at the same depth (core/bindings), so
+// the shape of a path does not tell a family from a module.
+const DESIGN_SYSTEM = '@echovisionlab/design-system';
+// prettier-ignore
+const DESIGN_SYSTEM_FAMILIES = [
+  'Alert', 'ApplicationFrame', 'Badge', 'Button', 'Carousel', 'Chart', 'Collection', 'CommandPalette',
+  'CopyButton', 'DataTable', 'DateTime', 'Disclosure', 'Display', 'DocumentColorPreview', 'Drawer',
+  'DropdownMenu', 'EditorHeader', 'EmojiPicker', 'EmptyState', 'ErrorPage', 'Field', 'FloatingPanel',
+  'Hierarchy', 'IconButton', 'Identity', 'ImageComponent', 'ImageCropper', 'ImageUpload', 'InlineReference',
+  'Input', 'Layout', 'Length', 'LoadingSurface', 'MapNavigation', 'MediaControls', 'MediaGallery', 'MediaImage',
+  'MediaPreviewGrid', 'MenuToggle', 'Messages', 'Modal', 'Navigation', 'Notification', 'PageHeader',
+  'ParameterPanel', 'Popover', 'Portal', 'Print', 'Progress', 'PublicMetadata', 'ResizeHandle', 'Section',
+  'SelectionSurface', 'SideNavigation', 'Social', 'Sortable', 'TableOfContents', 'Tabs', 'TextButton',
+  'Tooltip', 'Typography', 'hooks',
+];
+
 // Barrel entries that our own packages removed: [removed entry, where to import from]. A static import of a
 // removed entry fails to resolve, but a `vi.mock` of one does not fail: it mocks nothing.
 // The work package that removes entries from a package adds them here, with a test case, in the pull request
@@ -39,6 +56,13 @@ const REMOVED_ENTRIES = [
   ],
   // ionian#29
   ['@echovisionlab/ionian', '@echovisionlab/ionian/<module>'],
+  // design-system#61
+  [`${DESIGN_SYSTEM}/core`, `${DESIGN_SYSTEM}/core/<Family>/<Module>`],
+  [`${DESIGN_SYSTEM}/theme`, `${DESIGN_SYSTEM}/theme/<module>`],
+  ...DESIGN_SYSTEM_FAMILIES.map((family) => [
+    `${DESIGN_SYSTEM}/core/${family}`,
+    `${DESIGN_SYSTEM}/core/${family}/<Module>`,
+  ]),
 ];
 
 const BARREL_ENTRIES = new Map([

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { DataTextureService, SequenceAtlasCancelledError } from './dataTextureService';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { DataTextureService, SequenceAtlasCancelledError } from './dataTextureService.js';
 
 describe('DataTextureService', () => {
   afterEach(() => vi.restoreAllMocks());

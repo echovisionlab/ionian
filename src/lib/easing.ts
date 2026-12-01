@@ -1,4 +1,4 @@
-import { EasingFunction } from './types/engine';
+import { EasingFunction } from './types/engine.js';
 
 /**
  * Linear easing function.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { linear } from './easing';
+import { linear } from './easing.js';
 
 describe('linear', () => {
   it('returns the input progress unchanged', () => {

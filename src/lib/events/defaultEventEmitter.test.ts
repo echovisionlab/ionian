@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DefaultEventEmitter } from './defaultEventEmitter';
+import { DefaultEventEmitter } from './defaultEventEmitter.js';
 
 describe('DefaultEventEmitter', () => {
   it('emits and removes event handlers', () => {

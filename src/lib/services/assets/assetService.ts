@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { DRACOLoader, GLTFLoader } from 'three-stdlib';
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { ServiceState } from '../../types/engine';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { ServiceState } from '../../types/engine.js';
 
 const DEFAULT_DRACO_DECODER_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
 

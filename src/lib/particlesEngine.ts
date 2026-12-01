@@ -1,17 +1,17 @@
 import * as THREE from 'three';
-import { linear } from './easing';
-import { DefaultEventEmitter } from './events/defaultEventEmitter';
-import { PointerFacing, PointerFacingOptions, PointerFacingPosition } from './pointerFacing';
-import { AssetService, LoadMeshOptions } from './services/assets/assetService';
-import { DataTextureService, SequenceAtlasCancelledError } from './services/dataTexture/dataTextureService';
-import { InstancedMeshManager } from './services/instancedmesh/instancedMeshManager';
-import { IntersectionService } from './services/intersection/intersectionService';
-import { SimulationRendererService } from './services/simulation/simulationRendererService';
-import { TransitionService } from './services/transition/transitionService';
-import { resolveSequenceInterpolation } from './textureSequence';
-import { EasingFunction, ServiceState, ServiceType, TextureSequence, TextureSequenceItem, TransitionDetail, TransitionOptions } from './types/engine';
-import { EngineState } from './types/state';
-import { clamp } from './utils';
+import { linear } from './easing.js';
+import { DefaultEventEmitter } from './events/defaultEventEmitter.js';
+import { PointerFacing, PointerFacingOptions, PointerFacingPosition } from './pointerFacing.js';
+import { AssetService, LoadMeshOptions } from './services/assets/assetService.js';
+import { DataTextureService, SequenceAtlasCancelledError } from './services/dataTexture/dataTextureService.js';
+import { InstancedMeshManager } from './services/instancedmesh/instancedMeshManager.js';
+import { IntersectionService } from './services/intersection/intersectionService.js';
+import { SimulationRendererService } from './services/simulation/simulationRendererService.js';
+import { TransitionService } from './services/transition/transitionService.js';
+import { resolveSequenceInterpolation } from './textureSequence.js';
+import { EasingFunction, ServiceState, ServiceType, TextureSequence, TextureSequenceItem, TransitionDetail, TransitionOptions } from './types/engine.js';
+import { EngineState } from './types/state.js';
+import { clamp } from './utils.js';
 
 /**
  * Parameters for creating a ParticlesEngine instance.

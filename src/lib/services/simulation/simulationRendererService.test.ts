@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { ParticlesEngine } from '../../particlesEngine';
-import { SimulationRendererService } from './simulationRendererService';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { ParticlesEngine } from '../../particlesEngine.js';
+import { SimulationRendererService } from './simulationRendererService.js';
 
 const gpu = vi.hoisted(() => ({ initError: null as string | null }));
 vi.mock('three/examples/jsm/misc/GPUComputationRenderer.js', () => ({

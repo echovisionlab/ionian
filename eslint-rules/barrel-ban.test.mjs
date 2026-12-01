@@ -137,6 +137,14 @@ tester.run('no-package-root-import', rules['no-package-root-import'], {
     `vi.mock('@echovisionlab/geul-telemetry/otel', () => ({}));`,
     `vi.mock('@echovisionlab/geul-telemetry/diagnostic-redaction/text', () => ({}));`,
     `import { ParticlesEngine } from '@echovisionlab/ionian/particlesEngine';`,
+    `import { LayoutStack } from '@echovisionlab/design-system/core/Layout/Layout';`,
+    `import { defineTheme } from '@echovisionlab/design-system/theme/validate';`,
+    `vi.mock('@echovisionlab/design-system/core/Notification/notifications', () => ({}));`,
+    // A module entry at the depth of a family entry is not a removed family.
+    `import { fieldBindings } from '@echovisionlab/design-system/core/bindings';`,
+    `vi.mock('@echovisionlab/design-system/core/control-context', () => ({}));`,
+    `import { OverlayTriggerTarget } from '@echovisionlab/design-system/core/OverlayTriggerTarget';`,
+    `import { tokens } from '@echovisionlab/design-system/tokens';`,
     `vi.mock(name, () => ({})); vi.mock(\`react-\${name}\`); require(name);`,
   ],
   invalid: [
@@ -195,5 +203,20 @@ tester.run('no-package-root-import', rules['no-package-root-import'], {
     { code: `import { type SystemRecord } from '@echovisionlab/geul-telemetry';`, errors: one('inlineType') },
     { code: `import { ParticlesEngine } from '@echovisionlab/ionian';`, errors: one('root') },
     { code: `const ionian = await import('@echovisionlab/ionian');`, errors: one('root') },
+    { code: `vi.mock('@echovisionlab/design-system/core', () => ({}));`, errors: one('root') },
+    { code: `vi.mock('@echovisionlab/design-system/core/Notification', () => ({}));`, errors: one('root') },
+    { code: `vi.mock('@echovisionlab/design-system/core/hooks', () => ({}));`, errors: one('root') },
+    { code: `const actual = await vi.importActual('@echovisionlab/design-system/core/Carousel');`, errors: one('root') },
+    { code: `import { defineTheme } from '@echovisionlab/design-system/theme';`, errors: one('root') },
+    {
+      code: `import { Button } from '@echovisionlab/design-system/core/Button';`,
+      errors: [
+        {
+          message:
+            "'@echovisionlab/design-system/core/Button' is a barrel entry. " +
+            "Use @echovisionlab/design-system/core/Button/<Module> for 'Button'.",
+        },
+      ],
+    },
   ],
 });

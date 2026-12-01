@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
-import { DefaultEventEmitter } from '../../events/defaultEventEmitter';
-import { ServiceState } from '../../types/engine';
-import { createDataTexture } from '../../utils';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { ServiceState } from '../../types/engine.js';
+import { createDataTexture } from '../../utils.js';
 
 /** Cancellation raised when a newer atlas request or teardown supersedes a build. */
 export class SequenceAtlasCancelledError extends Error {

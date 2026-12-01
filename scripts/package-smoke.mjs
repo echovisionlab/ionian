@@ -179,28 +179,34 @@ resolveSequenceInterpolation(0.5, sequence.length);
 params.textureSize.toFixed();
 `,
   );
-  fs.writeFileSync(
-    path.join(consumerDir, 'tsconfig.json'),
-    JSON.stringify(
-      {
-        compilerOptions: {
-          target: 'ESNext',
-          module: 'ESNext',
-          moduleResolution: 'Bundler',
-          strict: true,
-          skipLibCheck: false,
-          noEmit: true,
+  // The declarations must resolve for a bundler and for Node's own resolution, which needs file extensions.
+  for (const [module, moduleResolution] of [
+    ['ESNext', 'Bundler'],
+    ['NodeNext', 'NodeNext'],
+  ]) {
+    fs.writeFileSync(
+      path.join(consumerDir, 'tsconfig.json'),
+      JSON.stringify(
+        {
+          compilerOptions: {
+            target: 'ESNext',
+            module,
+            moduleResolution,
+            strict: true,
+            skipLibCheck: false,
+            noEmit: true,
+          },
+          include: ['smoke.ts'],
         },
-        include: ['smoke.ts'],
-      },
-      null,
-      2,
-    ),
-  );
-  execFileSync(path.join(consumerDir, 'node_modules/.bin/tsc'), ['--noEmit'], {
-    cwd: consumerDir,
-    stdio: 'inherit',
-  });
+        null,
+        2,
+      ),
+    );
+    execFileSync(path.join(consumerDir, 'node_modules/.bin/tsc'), ['--noEmit'], {
+      cwd: consumerDir,
+      stdio: 'inherit',
+    });
+  }
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
