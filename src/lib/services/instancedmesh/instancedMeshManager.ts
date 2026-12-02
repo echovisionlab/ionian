@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Vector3Like } from 'three';
-import instanceFragmentShader from './shaders/instanceFragmentShader';
-import instanceVertexShader from './shaders/instanceVertexShader';
+import instanceFragmentShader from './shaders/instanceFragmentShader.js';
+import instanceVertexShader from './shaders/instanceVertexShader.js';
 
 type MaterialUniforms = {
   uTime: { value: number };

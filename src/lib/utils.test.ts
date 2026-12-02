@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { clamp, createBlankDataTexture, createDataTexture, createSpherePoints, disposeMesh } from './utils';
+import { clamp, createBlankDataTexture, createDataTexture, createSpherePoints, disposeMesh } from './utils.js';
 
 describe('utils', () => {
   it('clamps values to the provided range', () => {

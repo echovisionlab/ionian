@@ -8,12 +8,12 @@ updates:
     groups:
       npm-minor-and-patch:
         patterns:
-          - "*"
+          - '*'
         update-types:
           - minor
           - patch
     ignore:
-      - dependency-name: "*"
+      - dependency-name: '*'
         update-types:
           - version-update:semver-major
 
@@ -24,8 +24,8 @@ updates:
     groups:
       github-actions:
         patterns:
-          - "*"
+          - '*'
     ignore:
-      - dependency-name: "*"
+      - dependency-name: '*'
         update-types:
           - version-update:semver-major

@@ -2,17 +2,36 @@
   "name": "@echovisionlab/ionian",
   "version": "0.2.2",
   "description": "ThreeJS Collection Set",
-  "main": "dist/ionian.js",
-  "types": "dist/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/ionian.js",
-      "default": "./dist/ionian.js"
+    "./particlesEngine": {
+      "types": "./dist/particlesEngine.d.ts",
+      "import": "./dist/particlesEngine.js",
+      "default": "./dist/particlesEngine.js"
+    },
+    "./pointerFacing": {
+      "types": "./dist/pointerFacing.d.ts",
+      "import": "./dist/pointerFacing.js",
+      "default": "./dist/pointerFacing.js"
+    },
+    "./textureSequence": {
+      "types": "./dist/textureSequence.d.ts",
+      "import": "./dist/textureSequence.js",
+      "default": "./dist/textureSequence.js"
+    },
+    "./types/engine": {
+      "types": "./dist/types/engine.d.ts",
+      "import": "./dist/types/engine.js",
+      "default": "./dist/types/engine.js"
+    },
+    "./events/events": {
+      "types": "./dist/events/events.d.ts",
+      "import": "./dist/events/events.js",
+      "default": "./dist/events/events.js"
     }
   },
   "files": [
     "dist",
+    "!dist/services/**/shaders",
     "README.md",
     "CHANGELOG.md",
     "LICENSE.md",
@@ -23,9 +42,11 @@
   "scripts": {
     "dev": "vite --host --open",
     "build": "tsc --noEmit && vite build",
-    "build:types": "dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
+    "build:types": "tsc -p tsconfig.types.json",
     "prepack": "pnpm run build && pnpm run build:types",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint --cache --max-warnings=0 .",
+    "test:lint-rules": "node --test eslint-rules/barrel-ban.test.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "pack:smoke": "node scripts/package-smoke.mjs",
@@ -66,7 +87,7 @@
     "@types/stats.js": "^0.17.4",
     "@types/three": "^0.187.0",
     "@vitest/coverage-v8": "^5.0.3",
-    "dts-bundle-generator": "^9.5.1",
+    "eslint": "^10.15.0",
     "lil-gui": "^0.21.0",
     "mitt": "3.0.1",
     "stats.js": "^0.17.0",
@@ -75,6 +96,7 @@
     "three-stdlib": "^2.36.1",
     "prettier": "^3.9.9",
     "typescript": "7.0.2",
+    "typescript-eslint": "workspace:*",
     "vite": "^8.3.8",
     "vitest": "^5.0.3"
   }

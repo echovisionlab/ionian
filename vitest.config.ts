@@ -13,9 +13,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'lcov'],
-      all: true,
       include: [
-        'src/index.ts',
         'src/lib/easing.ts',
         'src/lib/textureSequence.ts',
         'src/lib/utils.ts',

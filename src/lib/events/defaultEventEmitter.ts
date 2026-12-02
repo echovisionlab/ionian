@@ -1,6 +1,6 @@
-import { Events } from '@/lib/events/topics';
 import mitt from 'mitt';
-import { EngineEventEmitter } from './engineEventEmitter';
+import { EngineEventEmitter } from './engineEventEmitter.js';
+import { Events } from './events.js';
 
 export class DefaultEventEmitter implements EngineEventEmitter<Events> {
   private readonly emitter = mitt<Events>();

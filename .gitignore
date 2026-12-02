@@ -1,10 +1,14 @@
 # node
 /node_modules
+/tooling/*/node_modules
 /dist
 /.tmp
 
 # jetbrains
 /.idea
+
+# eslint
+/.eslintcache
 
 # coverage
 /coverage/

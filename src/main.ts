@@ -2,7 +2,7 @@
 
 import { linear } from '@/lib/easing';
 import { ParticlesEngine } from '@/lib/particlesEngine';
-import { TextureSequence } from '@/lib/types';
+import { TextureSequence } from '@/lib/types/engine';
 import GUI, { Controller } from 'lil-gui';
 import Stats from 'stats.js';
 import * as THREE from 'three';

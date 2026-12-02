@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveSequenceInterpolation } from './textureSequence';
+import { resolveSequenceInterpolation } from './textureSequence.js';
 
 describe('resolveSequenceInterpolation', () => {
   it('uses the only item for empty or single-item sequences', () => {

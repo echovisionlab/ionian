@@ -1,11 +1,11 @@
 // --- START OF FILE simulationRenderer.ts ---
 
-import { clamp, createBlankDataTexture, createSpherePoints } from '@/lib/utils';
 import * as THREE from 'three';
 import { GPUComputationRenderer, Variable } from 'three/examples/jsm/misc/GPUComputationRenderer.js';
-// import mixShader from './shaders/simulationMixShader'; // Assuming unused
-import positionShader from './shaders/simulationPositionShader';
-import velocityShader from './shaders/simulationVelocityShader';
+import { clamp, createBlankDataTexture, createSpherePoints } from '../../utils.js';
+// import mixShader from './shaders/simulationMixShader.js'; // Assuming unused
+import positionShader from './shaders/simulationPositionShader.js';
+import velocityShader from './shaders/simulationVelocityShader.js';
 
 export type PositionAtlasEntry = {
   dataTexture: THREE.DataTexture;

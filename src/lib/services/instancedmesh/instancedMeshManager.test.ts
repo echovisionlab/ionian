@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { InstancedMeshManager } from './instancedMeshManager';
+import { InstancedMeshManager } from './instancedMeshManager.js';
 
 describe('InstancedMeshManager', () => {
   it('preserves parent order and render state when resizing the mesh', () => {

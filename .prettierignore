@@ -4,6 +4,10 @@ LICENSE.md
 THIRD_PARTY_LICENSES/
 pnpm-lock.yaml
 
+# Identical in every TypeScript repository, so they keep one formatting.
+eslint-rules/barrel-ban.mjs
+eslint-rules/barrel-ban.test.mjs
+
 # Release Please owns generated release metadata formatting.
 /CHANGELOG.md
 /.release-please-manifest.json

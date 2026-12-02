@@ -1,5 +1,7 @@
-import { DefaultEventEmitter, EngineEventEmitter, Events } from '@/lib/events';
 import * as THREE from 'three';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { EngineEventEmitter } from '../../events/engineEventEmitter.js';
+import { Events } from '../../events/events.js';
 
 /**
  * Service for calculating intersections between a ray and a morphed geometry.

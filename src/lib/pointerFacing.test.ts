@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { PointerFacing } from './pointerFacing';
+import { PointerFacing } from './pointerFacing.js';
 
 function fixture() {
   const scene = new THREE.Scene();

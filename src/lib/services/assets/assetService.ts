@@ -1,7 +1,7 @@
-import { DefaultEventEmitter } from '@/lib/events';
-import { ServiceState } from '@/lib/types';
 import * as THREE from 'three';
 import { DRACOLoader, GLTFLoader } from 'three-stdlib';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { ServiceState } from '../../types/engine.js';
 
 const DEFAULT_DRACO_DECODER_PATH = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
 
@@ -90,7 +90,7 @@ export class AssetService {
   getSolidColorTexture(colorValue: THREE.ColorRepresentation): THREE.Texture {
     this.assertNotDisposed();
     const colorKey = new THREE.Color(colorValue).getHexString();
-    let texture = this.solidColorTextures.get(colorKey);
+    const texture = this.solidColorTextures.get(colorKey);
 
     if (texture) {
       return texture;

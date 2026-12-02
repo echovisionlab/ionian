@@ -20,10 +20,28 @@ Ionian is currently validated against `three@0.186.1` and
 `three@0.175.0` compatibility baseline and intentionally stops before the next
 untested Three.js minor.
 
+## Entries
+
+The package has no root entry. Import each name from the module that declares
+it. The subpath is the module's path under `src/lib/` without the file
+extension:
+
+| Entry                                   | Exports                                                                                                                                                                                            |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@echovisionlab/ionian/particlesEngine` | `ParticlesEngine`, `ParticlesEngineParameters`                                                                                                                                                     |
+| `@echovisionlab/ionian/pointerFacing`   | `PointerFacing`, `PointerFacingOptions`, `PointerFacingPosition`                                                                                                                                   |
+| `@echovisionlab/ionian/textureSequence` | `resolveSequenceInterpolation`, `SequenceInterpolation`                                                                                                                                            |
+| `@echovisionlab/ionian/types/engine`    | `TextureSequence`, `TextureSequenceItem`, `TransitionOptions`, `TransitionDetail`, `TransitionType`, `TransitionCallback`, `Callback`, `EasingFunction`, `ServiceType`, `ServiceState`, `MeshData` |
+| `@echovisionlab/ionian/events/events`   | `Events`, the map from event name to payload                                                                                                                                                       |
+
+`exports` in `package.json` lists the published modules. A module without an
+entry there is internal. To publish another module, add its entry to `exports`;
+the library build and the package smoke test read the entries from that map.
+
 ## Basic Usage
 
 ```ts
-import { ParticlesEngine } from '@echovisionlab/ionian';
+import { ParticlesEngine } from '@echovisionlab/ionian/particlesEngine';
 
 const engine = new ParticlesEngine({
   textureSize: 256,
@@ -140,6 +158,9 @@ ready.
 
 ```sh
 pnpm install
+pnpm run typecheck
+pnpm run lint
+pnpm run test:lint-rules
 pnpm test
 pnpm run test:coverage
 pnpm run build

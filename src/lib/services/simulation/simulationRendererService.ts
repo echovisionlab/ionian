@@ -1,7 +1,7 @@
-import { DefaultEventEmitter } from '@/lib/events';
-import { ServiceState } from '@/lib/types';
 import * as THREE from 'three';
-import { PositionAtlasEntry, SimulationRenderer } from './simulationRenderer';
+import { DefaultEventEmitter } from '../../events/defaultEventEmitter.js';
+import { ServiceState } from '../../types/engine.js';
+import { PositionAtlasEntry, SimulationRenderer } from './simulationRenderer.js';
 
 export class SimulationRendererService {
   private state!: ServiceState;

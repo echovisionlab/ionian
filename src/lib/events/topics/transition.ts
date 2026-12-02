@@ -1,4 +1,4 @@
-import { TransitionType } from '@/lib/types';
+import { TransitionType } from '../../types/engine.js';
 
 export type TransitionEvents = {
   /** transition started */
