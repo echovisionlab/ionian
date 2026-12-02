@@ -1,6 +1,6 @@
 {
   "name": "@echovisionlab/ionian",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "ThreeJS Collection Set",
   "exports": {
     "./particlesEngine": {
