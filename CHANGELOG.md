@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/echovisionlab/ionian/compare/v0.2.2...v0.3.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* the root entry `@echovisionlab/ionian`, dist/ionian.js, dist/ionian.iife.js and dist/index.d.ts are removed. Import each name from its module entry, for example `@echovisionlab/ionian/particlesEngine`.
+
+### Features
+
+* publish per-module entries and remove the barrels ([#29](https://github.com/echovisionlab/ionian/issues/29)) ([4b3ee7c](https://github.com/echovisionlab/ionian/commit/4b3ee7ca602b19b566e2805e65a0dce578ab80f1))
+
 ## [0.2.2](https://github.com/echovisionlab/ionian/compare/v0.2.1...v0.2.2) (2026-11-22)
 
 
